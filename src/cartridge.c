@@ -192,6 +192,16 @@ void __time_critical_func(core1_main()) {
             }
 #endif
 
+#if CONFIG_ECS_AUDIO || CONFIG_INTELLIVOICE
+            if (cart.ECSSupport || cart.IntellivoiceSupport) {
+               if (addrIn == 0x00EF) {
+                  dataOut = AudioVolume;
+                  deviceAddress = true;
+                  continue;
+               }
+            }
+#endif
+
 #if CONFIG_JLP
             
             // check for JLP support and accelerators/RAM enabled 
@@ -268,7 +278,14 @@ void __time_critical_func(core1_main()) {
                   }
                }
 #endif
-
+#if CONFIG_ECS_AUDIO || CONFIG_INTELLIVOICE
+               if (cart.ECSSupport || cart.IntellivoiceSupport) {
+                  if (addrIn == 0x00EF) {
+                     AudioVolume = dataIn & 0x00FF;
+                     continue;
+                  }
+               }  
+#endif
                if (cart.pagingSupport) {
                   if ((addrIn & 0xFFF) == 0xFFF) {
                      if ( ((dataIn >> 4) & 0x00FF) == 0xA5 ) {
