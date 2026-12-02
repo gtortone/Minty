@@ -9,6 +9,8 @@
 #define AUDIO_FREQ         (1000000/AUDIO_PERIOD)
 #define INTELLIVOICE_FREQ  10000
 
+extern uint8_t AudioVolume;
+
 void init_audio(uint8_t tv_mode, uint8_t volume);
 
 #endif
