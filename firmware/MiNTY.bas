@@ -868,9 +868,9 @@ MainAction:
     DATA ACTION_NONE            ' 4
     DATA ACTION_NONE            ' 5
     DATA ACTION_NONE            ' 6
-    DATA ACTION_PAGEDOWN        ' 7
+    DATA ACTION_PAGEUP          ' 7
     DATA ACTION_UP              ' 8
-    DATA ACTION_PAGEUP          ' 9
+    DATA ACTION_PAGEDOWN        ' 9
     DATA ACTION_EXIT            ' CLR
     DATA ACTION_DOWN            ' 0
     DATA ACTION_SELECT          ' ENT
