@@ -6,3 +6,6 @@ lib/
 data/
 littlefs.bin
 include/version.h
+firmware/launcher.asm
+firmware/launcher.bin
+firmware/launcher.cfg
