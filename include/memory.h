@@ -1,6 +1,6 @@
 /*
  * memory.h — Memory map for an Intellivision multicart on MCU
- *                      (flat per-page-plane variant)
+ *            (flat per-page-plane variant)
  *
  * Pure address translator, with no internal state:
  *
@@ -48,8 +48,8 @@
 #include <stdbool.h>
 
 #define MM_MAX_ENTRIES   64     /* max definitions, ROM+RAM               */
-#define MM_MAX_SPLITS    30     /* deduplicated split tables (max 30:
-                                   0xE0+29=0xFD)                          */
+#define MM_MAX_SPLITS   128     /* deduplicated split tables
+                                   (codes 0x80..0xFF)                     */
 #define MM_SPLIT_WAYS     4     /* max sub-ranges per split block         */
 #define MM_NO_PAGE      (-1)
 
@@ -60,7 +60,14 @@
 
 /* map / split.id values: 0..MM_MAX_ENTRIES = entry (the last one is
    the ghost "unmapped" entry), MM_SPLIT.. = split-table reference */
-#define MM_SPLIT       0xE0     /* 0xE0..0xFD -> split-table 0..29        */
+#define MM_SPLIT       0x80     /* 0x80..0xFF -> split-table 0..127       */
+
+/* compile-time sanity: entry ids (ghost included) must stay below the
+   split codes, and the split codes must fit in a byte */
+_Static_assert(MM_MAX_ENTRIES < MM_SPLIT,
+               "entry ids overlap the split codes");
+_Static_assert(MM_SPLIT + MM_MAX_SPLITS - 1 <= 0xFF,
+               "split codes do not fit in a byte");
 
 /* error codes (same numbering as the classic variant) */
 #define MM_ERR_FULL        (-1) /* too many definitions                   */
@@ -186,11 +193,11 @@ static inline bool mm_block_unmapped(const mm_map_t *m, uint16_t addr,
 
 /* Debug printing, written to the standard printf. Debug use only,
    not reentrant.
- 
+
    mm_print() is the high-level view: it reconstructs the layout
    through mm_lookup(), so it shows exactly what the bus will see —
    ranges identical on every page first, then the page-specific ones.
- 
+
    mm_print_internals() dumps the raw internal state: entries with
    their delta/kind, the split tables, the per-plane (or block_map)
    cell runs and the liveness information. */
@@ -199,4 +206,4 @@ void mm_print_internals(const mm_map_t *m);
 
 void config_memory(int cfg);
 
-#endif
+#endif /* MEMORY_H */
